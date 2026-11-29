@@ -176,7 +176,7 @@ splice_mixed <- function(old, new, base, rho, link = NULL) {
 #' spurious regression and it is extrapolated outside the fit window, so treat it as fragile: the
 #' fit (elasticity, R2, residual SE, n, window) is returned as `attr(, "fit")`, and a warning is
 #' given when the backcast spans more periods than the fit window or the elasticity is outside
-#' between 0 and 3. `spec = "growth"` regresses yearly log changes (needs consecutive annual
+#' 0 to 3. `spec = "growth"` regresses yearly log changes (needs consecutive annual
 #' periods, at least 4 shared with `new`, since 3 give two changes and a line through two points)
 #' and rebuilds the level backwards from the first new period; it does not depend on a common
 #' trend.
@@ -202,6 +202,7 @@ splice_indicator <- function(old, new, indicator, spec = c("levels", "growth")) 
   if (spec == "levels") {
     fit <- stats::lm(log(new[fit_periods]) ~ log(indicator[fit_periods]))
     b <- stats::coef(fit)
+    if (anyNA(b)) stop("The indicator does not vary over the fit window.")
     est <- exp(b[[1]] + b[[2]] * log(indicator[e]))
     slope <- b[[2]]
   } else {
@@ -265,7 +266,7 @@ splice_indicator <- function(old, new, indicator, spec = c("levels", "growth")) 
 #'   Computation and analysis of multiple structural change models. *Journal of Applied
 #'   Econometrics* 18(1), 1-22.
 #' @export
-# ponytail: one break only; BIC over several breaks overfits on short annual series.
+# One break only: choosing several breaks by BIC overfits on short annual series.
 find_break <- function(x, h = 4, level = 0.05, B = 499, seed = 1) {
   x <- check_series(x, "x", "find_break")
   if (h < 4) stop("find_break: `h` must be at least 4.", call. = FALSE)
@@ -350,6 +351,7 @@ backcast_compare <- function(old, new, base = NULL, indicator = NULL, rho = NULL
 #'   (NA for a method with no value in `from` or `to`).
 #' @export
 backcast_growth <- function(x, from = min(x$period), to = max(x$period)) {
+  from <- as.numeric(from); to <- as.numeric(to)
   if (!(from %in% x$period && to %in% x$period)) stop("`from` and `to` must be periods in `x`.")
   if (!(from < to)) stop("`from` must be before `to`.")
   methods <- setdiff(names(x), c("period", "spread_pct", "note"))
@@ -377,9 +379,10 @@ backcast_growth <- function(x, from = min(x$period), to = max(x$period)) {
 backcast_validate <- function(old, new, hide, method) {
   old <- check_series(old, "old", "backcast_validate")
   new <- check_series(new, "new", "backcast_validate")
-  hide <- as_periods(hide)
+  hide <- unique(as_periods(hide))
   if (!all(hide %in% overlap(old, new))) stop("`hide` must be periods published both ways.")
   kept <- new[setdiff(names(new), hide)]
+  if (length(kept) == 0) stop("`hide` must leave at least one period of the new series.")
   if (max(as.numeric(hide)) >= min(as.numeric(names(kept)))) {
     stop("`hide` must be the earliest periods of the new series.")
   }
@@ -389,7 +392,7 @@ backcast_validate <- function(old, new, hide, method) {
                     backcast = unname(estimate),
                     error_pct = unname(100 * (estimate - new[hide]) / new[hide]))
   if (length(hide) >= 2) {
-    k <- length(hide) - 1
+    k <- diff(range(out$period))  # years, so gaps in the series count
     gr <- function(v) 100 * ((v[length(v)] / v[1])^(1 / k) - 1)
     attr(out, "growth_error_pp") <- unname(gr(out$backcast) - gr(out$published))
   }

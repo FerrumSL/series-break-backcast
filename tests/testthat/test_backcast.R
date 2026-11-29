@@ -247,3 +247,36 @@ test_that("mixed splicing puts the correction late, and continues before the bas
   expect_equal(share(splice_mixed(old, new, base = 1992, rho = 0.01), "1997"), 0.1)
   expect_equal(share(splice_mixed(old, new, base = 1997, rho = 0.5), "1992"), 0.25)
 })
+
+test_that("the growth specification chains back from the first new period (worked by hand)", {
+  # new = 2 * indicator, growing 1 point a year faster: intercept 0.01, slope 1, exact fit
+  ind <- setNames(c(50, 52, 55, 57, 60, 61, 66), 1998:2004)
+  new <- setNames(2 * c(57, 60, 61, 66) * exp(0.01 * (0:3)), 2001:2004)
+  old <- setNames(c(90, 93, 96, 99), 1998:2001)
+  b <- suppressWarnings(splice_indicator(old, new, ind, spec = "growth"))  # perfect-fit warning
+  expect_equal(unname(b[c("1998", "1999", "2000")]),
+               c(100 * exp(-0.03), 104 * exp(-0.02), 110 * exp(-0.01)))
+})
+
+test_that("an indicator that does not vary over the fit window stops with a clear message", {
+  old <- c("2000" = 90, "2001" = 93, "2002" = 96)
+  new <- c("2002" = 100, "2003" = 103, "2004" = 106)
+  flat <- setNames(rep(5, 5), 2000:2004)
+  expect_error(splice_indicator(old, new, flat), "does not vary")
+})
+
+test_that("growth takes periods given as strings", {
+  x <- backcast_compare(c("2000" = 90, "2001" = 93, "2002" = 96), c("2002" = 100, "2003" = 103))
+  expect_equal(backcast_growth(x, "2000", "2003"), backcast_growth(x, 2000, 2003))
+})
+
+test_that("validation counts years, not periods, and handles repeated or all-hiding `hide`", {
+  old <- setNames(100 * 1.02^(0:8), 2000:2008)
+  new <- setNames(110 * 1.05^c(2, 4, 6, 8), c(2002, 2004, 2006, 2008))  # every other year
+  v <- backcast_validate(old, new, hide = c(2002, 2004), method = splice_ratio)
+  # backcast keeps the old 2% a year, published grows 5% a year: 3 points over two years
+  expect_equal(attr(v, "growth_error_pp"), -3)
+  expect_equal(nrow(backcast_validate(old, new, hide = c(2002, 2002), method = splice_ratio)), 1)
+  expect_error(backcast_validate(old, new[1:2], hide = c(2002, 2004), method = splice_ratio),
+               "at least one period")
+})
