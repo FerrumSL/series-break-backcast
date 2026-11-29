@@ -29,6 +29,7 @@ jobs:
         env:
           _R_CHECK_CRAN_INCOMING_REMOTE_: false
 
+      # scripts/simulation*.R are not rerun here (about 10 minutes for both); they use fixed seeds.
       - name: Kazakhstan results reproduce from the stored data
         run: |
           Rscript scripts/kazakhstan.R

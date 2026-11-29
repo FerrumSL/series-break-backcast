@@ -22,6 +22,13 @@ No result in `results/` changes.
   takes its p-value from an AR(1) bootstrap (before: sup-F on a linear trend with asymptotic
   critical values, which reported a break in 97.5% of curved, autocorrelated no-break series; now 8.5-11%).
   It now returns a list with `reason`. See `results/simulation_find_break.csv`.
+* `splice_indicator()` with an indicator that does not vary over the fit window failed with
+  "missing value where TRUE/FALSE needed" in the levels specification. It now stops and says
+  the indicator does not vary.
+* `backcast_growth()` takes `from` and `to` as strings, as the other functions take years.
+* `backcast_validate()` counts the growth error over the hidden span in years. It divided by the
+  number of periods, so a series with every other year gave about twice the growth error. Repeated `hide` years no longer give
+  duplicate rows, and hiding every new year stops with its own message.
 
 ## New
 * `splice_indicator()` returns its fit (`attr(, "fit")`), warns when it extrapolates over more periods
@@ -33,3 +40,9 @@ No result in `results/` changes.
 
 ## Documentation
 * README: input rules, terms, data licences, claims reworded as "estimated" or "if ... is right".
+* README rewritten in the order of the breakpointdrift README, with the detail moved to
+  `docs/method.md`. The validation says what archived WDI releases can test: the GDP case is a
+  control, the 2025 industry case a tie, the population case a revision of UN estimates, and
+  the difference and indicator splices do not get a fair test there. The population backcast
+  presents each method as one assumption.
+* DESCRIPTION gives the author as in breakpointdrift.
