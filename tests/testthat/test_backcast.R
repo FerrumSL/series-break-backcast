@@ -123,6 +123,18 @@ test_that("find_break does not read smooth curvature plus autocorrelation as a b
   expect_lte(hits, 3)  # nominal 1 of 20; allow Monte Carlo noise
 })
 
+test_that("find_break with a reference ignores a jump the reference shares", {
+  set.seed(3)
+  ref <- truth * exp(rnorm(length(years), sd = 0.002))
+  x <- ref * 0.4 * exp(rnorm(length(years), sd = 0.002))
+  shared <- ifelse(years >= 2012, 1.3, 1)                 # e.g. a national case definition
+  expect_equal(find_break(x * shared, B = 199)$period, 2012)
+  expect_true(is.na(find_break(x * shared, B = 199, reference = ref * shared)$period))
+  own <- ifelse(years >= 2008, 1.1, 1)                    # a change in this region only
+  expect_equal(find_break(x * shared * own, B = 199, reference = ref * shared)$period, 2008)
+  expect_error(find_break(x, reference = ref[-1]), "reference.*periods")
+})
+
 test_that("find_break reports short series and does not touch the caller's random state", {
   expect_equal(find_break(truth[1:8])$reason, "too_short")
   set.seed(7); before <- runif(1); set.seed(7)

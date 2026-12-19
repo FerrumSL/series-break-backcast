@@ -40,7 +40,8 @@ came closest where the published values are known.
   growth each one implies over a span.
 - Hides the first years of the new series where both were published, backcasts them, and
   reports each method's error in level and in growth.
-- Tests a series for one break in level or trend with a bootstrap p-value, and dates it.
+- Tests a series for one break in level or trend with a bootstrap p-value, and dates it,
+  optionally against a reference series such as the same measure in the rest of the country.
 - Stops on input it cannot use (missing, zero, negative or duplicate values, names that are not
   years) and names the first bad year.
 
@@ -122,7 +123,9 @@ years of the new series and takes any function of `old` and `new` as the method.
 
 `find_break()` fits log(x) on a quadratic time trend, takes the sup-F statistic for one break
 (Andrews 1993), gets its p-value from a bootstrap with AR(1) errors under no break, and dates
-the break by least squares (Bai and Perron 2003, via `strucchange`).
+the break by least squares (Bai and Perron 2003, via `strucchange`). With `reference`, it
+tests log(x / reference) instead, so a change the reference shares (a national definition, an
+epidemic) cancels and a change in `x` alone stands out.
 [`docs/method.md`](docs/method.md) has the formulas, what the automated tests check, and the
 full validation.
 
@@ -159,6 +162,15 @@ at a nominal 5% (Monte Carlo SE about 2 points). It found a 10% level jump in th
 series in 99% to 100% of runs and a 5% jump in 53% to 65%, dated at the true year
 (`results/simulation_find_break.csv`).
 
+On German notifiable-disease counts by federal state, yearly 2001-2025 (RKI SurvStat), a +50%
+jump inserted in one state's series was found within a year by `find_break()` alone in 35%
+(campylobacteriosis), 3% (salmonellosis) and 11% (norovirus) of runs, and with the rest of the
+country as `reference` in 73%, 39% and 18% (16 states, 10 jumps each;
+`results/reference_rki_jump50.csv`, +25% in `results/reference_rki_jump25.csv`). On the
+unaltered series, the alone test flagged 19%, 25% and 81% of states and the reference test 19%,
+12% and 62%. Those are partly real changes in reporting, so they are not a false-break rate.
+Norovirus counts swing too much from year to year for either test to be useful.
+
 ## Limitations
 
 - Every backcast rests on an assumption about how the gap between the two methods arose. Choose
@@ -173,6 +185,8 @@ series in 99% to 100% of runs and a 5% jump in 53% to 65%, dated at the true yea
 - `find_break()` finds one break only, and its error rates were measured for a break in the
   middle of a 22-year series. Use it to check a documented break date, not as proof of a cause.
 - Annual series only.
+- A `reference` cancels only what it shares with `x`. A change that hit the reference at the
+  same time (a national definition change in every region) is invisible against it.
 
 ## Reproducing the results
 
@@ -182,10 +196,12 @@ Rscript scripts/kazakhstan.R          # WDI validation and industry backcast, ab
 Rscript scripts/bns_population.R      # population across the 2021 census, about 2 seconds
 Rscript scripts/simulation_splice.R   # splice simulation, about 20 seconds
 Rscript scripts/simulation.R          # size and power of find_break(), about 10 minutes
+Rscript scripts/reference_rki.R 1.5   # find_break() with a reference, RKI data, about 6 minutes
 ```
 
 The first two scripts download only what is missing from `data/raw/`, where the files used for
-`results/` are stored. The simulations use fixed seeds. The scripts `source("R/backcast.R")`, so
+`results/` are stored. The RKI data are not in the repository; `scripts/reference_rki.R` gives
+the commands that fetch them with `scripts/survstat.py` (Python 3, standard library). The simulations use fixed seeds. The scripts `source("R/backcast.R")`, so
 they run from a clone without installing the package. The tests run with
 `Rscript -e 'testthat::test_local()'`.
 

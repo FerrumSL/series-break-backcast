@@ -4,7 +4,7 @@
 \alias{find_break}
 \title{Find a break in a series}
 \usage{
-find_break(x, h = 4, level = 0.05, B = 499, seed = 1)
+find_break(x, h = 4, level = 0.05, B = 499, seed = 1, reference = NULL)
 }
 \arguments{
 \item{x}{Named numeric vector, names = periods, all values positive.}
@@ -16,6 +16,8 @@ find_break(x, h = 4, level = 0.05, B = 499, seed = 1)
 \item{B}{Number of bootstrap replications.}
 
 \item{seed}{Seed for the bootstrap.}
+
+\item{reference}{Optional named numeric vector over the same periods as \code{x}, all positive.}
 }
 \value{
 A list: \code{period}, the first period of the new segment (NA if none); \code{p_value};
@@ -33,6 +35,12 @@ to check a documented break date against the data, not as proof of a cause. One 
 \details{
 \code{level} is nominal: the actual false-break rate on short series is in \code{scripts/simulation.R}
 and the README. The bootstrap uses \code{seed} and restores the caller's random state.
+
+With \code{reference}, the test runs on log(x / reference) instead of log(x). Give a series that
+shares what should not count as a break in \code{x}, such as the same disease in the rest of the
+country: a change both share (a national case definition, an epidemic, COVID) cancels, and a
+change in \code{x} alone stands out. \code{scripts/reference_rki.R} measures the gain on German
+notification data.
 }
 \references{
 Andrews, D. W. K. (1993). Tests for parameter instability and structural change

@@ -254,11 +254,18 @@ splice_indicator <- function(old, new, indicator, spec = c("levels", "growth")) 
 #' `level` is nominal: the actual false-break rate on short series is in `scripts/simulation.R`
 #' and the README. The bootstrap uses `seed` and restores the caller's random state.
 #'
+#' With `reference`, the test runs on log(x / reference) instead of log(x). Give a series that
+#' shares what should not count as a break in `x`, such as the same disease in the rest of the
+#' country: a change both share (a national case definition, an epidemic, COVID) cancels, and a
+#' change in `x` alone stands out. `scripts/reference_rki.R` measures the gain on German
+#' notification data.
+#'
 #' @param x Named numeric vector, names = periods, all values positive.
 #' @param h Minimum number of periods in each segment (at least 4, the model has 3 coefficients).
 #' @param level Nominal significance level of the test.
 #' @param B Number of bootstrap replications.
 #' @param seed Seed for the bootstrap.
+#' @param reference Optional named numeric vector over the same periods as `x`, all positive.
 #' @return A list: `period`, the first period of the new segment (NA if none); `p_value`;
 #'   `reason`, one of `"ok"` (a break was found), `"no_break"`, `"too_short"`, `"failed"`.
 #' @references Andrews, D. W. K. (1993). Tests for parameter instability and structural change
@@ -267,14 +274,19 @@ splice_indicator <- function(old, new, indicator, spec = c("levels", "growth")) 
 #'   Econometrics* 18(1), 1-22.
 #' @export
 # One break only: choosing several breaks by BIC overfits on short annual series.
-find_break <- function(x, h = 4, level = 0.05, B = 499, seed = 1) {
+find_break <- function(x, h = 4, level = 0.05, B = 499, seed = 1, reference = NULL) {
   x <- check_series(x, "x", "find_break")
+  if (!is.null(reference)) {
+    reference <- check_series(reference, "reference", "find_break")
+    if (!identical(names(reference), names(x)))
+      stop("find_break: `reference` must cover exactly the periods of `x`.", call. = FALSE)
+  }
   if (h < 4) stop("find_break: `h` must be at least 4.", call. = FALSE)
   n <- length(x)
   out <- function(period, p, reason) list(period = period, p_value = p, reason = reason)
   if (n < 3 * h) return(out(NA_real_, NA_real_, "too_short"))
   t <- as.numeric(names(x)); t <- t - mean(t)
-  y <- log(x)
+  y <- if (is.null(reference)) log(x) else log(x) - log(reference)
   supf <- function(y) max(strucchange::Fstats(y ~ t + I(t^2), from = h)$Fstats)
   stat <- tryCatch(supf(y), error = function(e) NA_real_)
   if (!is.finite(stat)) return(out(NA_real_, NA_real_, "failed"))

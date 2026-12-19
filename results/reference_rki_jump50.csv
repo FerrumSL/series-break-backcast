@@ -1,0 +1,97 @@
+"disease","state","method","flags_unaltered","power"
+"Campy","Baden-Württemberg","alone",FALSE,0.3
+"Campy","Baden-Württemberg","reference",FALSE,1
+"Campy","Bavaria","alone",FALSE,0.2
+"Campy","Bavaria","reference",TRUE,0.7
+"Campy","Berlin","alone",FALSE,0
+"Campy","Berlin","reference",TRUE,0.6
+"Campy","Brandenburg","alone",FALSE,0.4
+"Campy","Brandenburg","reference",FALSE,0.4
+"Campy","Bremen","alone",FALSE,0.3
+"Campy","Bremen","reference",FALSE,0.1
+"Campy","Hamburg","alone",TRUE,0.2
+"Campy","Hamburg","reference",FALSE,1
+"Campy","Hesse","alone",FALSE,0.6
+"Campy","Hesse","reference",FALSE,1
+"Campy","Lower Saxony","alone",FALSE,0.2
+"Campy","Lower Saxony","reference",FALSE,1
+"Campy","Mecklenburg-Vorpommern","alone",FALSE,0.3
+"Campy","Mecklenburg-Vorpommern","reference",FALSE,0.7
+"Campy","North Rhine-Westphalia","alone",TRUE,0.3
+"Campy","North Rhine-Westphalia","reference",FALSE,0.4
+"Campy","Rhineland-Palatinate","alone",FALSE,0.4
+"Campy","Rhineland-Palatinate","reference",FALSE,1
+"Campy","Saarland","alone",FALSE,0.3
+"Campy","Saarland","reference",FALSE,0.9
+"Campy","Saxony","alone",FALSE,0.9
+"Campy","Saxony","reference",TRUE,0.7
+"Campy","Saxony-Anhalt","alone",TRUE,0.4
+"Campy","Saxony-Anhalt","reference",FALSE,0.5
+"Campy","Schleswig-Holstein","alone",FALSE,0.2
+"Campy","Schleswig-Holstein","reference",FALSE,0.8
+"Campy","Thuringia","alone",FALSE,0.6
+"Campy","Thuringia","reference",FALSE,0.9
+"Salmo","Baden-Württemberg","alone",FALSE,0
+"Salmo","Baden-Württemberg","reference",FALSE,0.4
+"Salmo","Bavaria","alone",FALSE,0
+"Salmo","Bavaria","reference",FALSE,0.1
+"Salmo","Berlin","alone",FALSE,0
+"Salmo","Berlin","reference",FALSE,0.4
+"Salmo","Brandenburg","alone",FALSE,0
+"Salmo","Brandenburg","reference",FALSE,0
+"Salmo","Bremen","alone",TRUE,0.1
+"Salmo","Bremen","reference",FALSE,0.1
+"Salmo","Hamburg","alone",TRUE,0
+"Salmo","Hamburg","reference",TRUE,0.3
+"Salmo","Hesse","alone",TRUE,0.2
+"Salmo","Hesse","reference",FALSE,0.5
+"Salmo","Lower Saxony","alone",FALSE,0.1
+"Salmo","Lower Saxony","reference",FALSE,1
+"Salmo","Mecklenburg-Vorpommern","alone",FALSE,0
+"Salmo","Mecklenburg-Vorpommern","reference",FALSE,0.2
+"Salmo","North Rhine-Westphalia","alone",FALSE,0
+"Salmo","North Rhine-Westphalia","reference",TRUE,0.7
+"Salmo","Rhineland-Palatinate","alone",FALSE,0
+"Salmo","Rhineland-Palatinate","reference",FALSE,0.3
+"Salmo","Saarland","alone",FALSE,0
+"Salmo","Saarland","reference",FALSE,0
+"Salmo","Saxony","alone",FALSE,0
+"Salmo","Saxony","reference",FALSE,0.5
+"Salmo","Saxony-Anhalt","alone",FALSE,0
+"Salmo","Saxony-Anhalt","reference",FALSE,0.7
+"Salmo","Schleswig-Holstein","alone",TRUE,0
+"Salmo","Schleswig-Holstein","reference",FALSE,0.8
+"Salmo","Thuringia","alone",FALSE,0
+"Salmo","Thuringia","reference",FALSE,0.2
+"Noro","Baden-Württemberg","alone",TRUE,0.1
+"Noro","Baden-Württemberg","reference",TRUE,0.2
+"Noro","Bavaria","alone",TRUE,0.4
+"Noro","Bavaria","reference",TRUE,0.3
+"Noro","Berlin","alone",FALSE,0
+"Noro","Berlin","reference",FALSE,0
+"Noro","Brandenburg","alone",TRUE,0.3
+"Noro","Brandenburg","reference",FALSE,0.1
+"Noro","Bremen","alone",TRUE,0.3
+"Noro","Bremen","reference",FALSE,0
+"Noro","Hamburg","alone",TRUE,0.1
+"Noro","Hamburg","reference",FALSE,0
+"Noro","Hesse","alone",TRUE,0
+"Noro","Hesse","reference",TRUE,1
+"Noro","Lower Saxony","alone",TRUE,0.3
+"Noro","Lower Saxony","reference",TRUE,0.1
+"Noro","Mecklenburg-Vorpommern","alone",TRUE,0
+"Noro","Mecklenburg-Vorpommern","reference",TRUE,0
+"Noro","North Rhine-Westphalia","alone",TRUE,0
+"Noro","North Rhine-Westphalia","reference",TRUE,0.2
+"Noro","Rhineland-Palatinate","alone",TRUE,0.1
+"Noro","Rhineland-Palatinate","reference",FALSE,0
+"Noro","Saarland","alone",FALSE,0
+"Noro","Saarland","reference",FALSE,0
+"Noro","Saxony","alone",TRUE,0.1
+"Noro","Saxony","reference",TRUE,0.2
+"Noro","Saxony-Anhalt","alone",FALSE,0
+"Noro","Saxony-Anhalt","reference",TRUE,0.3
+"Noro","Schleswig-Holstein","alone",TRUE,0
+"Noro","Schleswig-Holstein","reference",TRUE,0
+"Noro","Thuringia","alone",TRUE,0
+"Noro","Thuringia","reference",TRUE,0.4

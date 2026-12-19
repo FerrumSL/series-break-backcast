@@ -1,6 +1,11 @@
 # backcast 1.0.0 (not released)
 
-No result in `results/` changes.
+No result in `results/` changes; `results/reference_rki_jump25.csv` and `_jump50.csv` are new.
+
+- `find_break()` takes an optional `reference` series and tests log(x / reference), so a change
+  shared with the reference does not count as a break. On German disease counts by state it
+  raised the share of inserted +50% jumps found from 35% to 73%, 3% to 39% and 11% to 18% for
+  three diseases (`scripts/reference_rki.R`, README).
 
 - `splice_indicator(spec = "growth")` stops with fewer than 4 periods shared with `new`. With 3
   it fitted a line through two yearly changes and reported R2 = 1 with no residual error.
